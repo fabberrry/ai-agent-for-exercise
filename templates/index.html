@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Fitness Coach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="coach-panel" aria-label="AI Fitness Coach">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Agentic workout planner</p>
+            <h1>AI Fitness Coach</h1>
+          </div>
+        </div>
+
+        <form id="coachForm" class="prompt-form">
+          <label for="message">Your request</label>
+          <div class="input-row">
+            <input
+              id="message"
+              name="message"
+              type="text"
+              placeholder="Ask: give me 3 bicep exercises, full workout route, or already did barbell curl..."
+              autocomplete="off"
+            >
+            <button id="submitButton" type="submit">
+              <span>Generate</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="quick-actions" aria-label="Example prompts">
+          <button type="button" data-prompt="give me full workout route">Full route</button>
+          <button type="button" data-prompt="give me 3 bicep exercises">Biceps</button>
+          <button type="button" data-prompt="give me 3 leg exercises">Legs</button>
+          <button type="button" data-prompt="explain barbell curl">Details</button>
+        </div>
+
+        <div id="status" class="status" role="status"></div>
+      </section>
+
+      <section class="results-layout">
+        <div class="output-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Readable output</p>
+              <h2 id="resultTitle">Waiting for your request</h2>
+            </div>
+            <button id="clearButton" type="button" class="ghost-button">Clear</button>
+          </div>
+          <div id="summary" class="summary-empty">
+            Type a request above to generate a personalized JSON workout response.
+          </div>
+          <div id="exerciseList" class="exercise-grid"></div>
+        </div>
+
+        <div class="json-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Raw JSON</p>
+              <h2>API response</h2>
+            </div>
+          </div>
+          <pre id="jsonOutput">{}</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
